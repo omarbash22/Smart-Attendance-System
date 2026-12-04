@@ -1,0 +1,16 @@
+Python
+pycache/
+*.py[cod]
+venv/
+.env
+
+IDE
+.vscode/
+.idea/
+
+System files
+.DS_Store
+Thumbs.db
+
+Logs
+*.log
