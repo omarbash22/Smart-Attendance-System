@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Attendly — Smart Campus Attendance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop / tablet companion sidebar for quick screen & flow navigation -->
+    <aside class="companion-panel" aria-label="App navigation">
+      <div class="companion-header">
+        <div class="companion-brand">
+          <span class="companion-logo">Attendly</span>
+          <span class="companion-badge">Web App</span>
+        </div>
+        <p class="companion-subtitle">Smart Campus Attendance · Connected to the campus API</p>
+      </div>
+
+      <div class="companion-section">
+        <div class="companion-section-title">Quick Role Switch</div>
+        <div class="companion-role-row">
+          <button type="button" class="companion-role-btn student" data-quick-role="student">Student Flow</button>
+          <button type="button" class="companion-role-btn professor" data-quick-role="professor">Professor Flow</button>
+        </div>
+      </div>
+
+      <div class="companion-section">
+        <div class="companion-section-title">Student Screens (01–08)</div>
+        <div class="companion-nav-grid" id="nav-student-list"></div>
+      </div>
+
+      <div class="companion-section">
+        <div class="companion-section-title">Professor Screens (09–16)</div>
+        <div class="companion-nav-grid" id="nav-professor-list"></div>
+      </div>
+
+      <div class="companion-footer">
+        <button type="button" class="companion-reset-btn" id="reset-demo-btn">Reset database</button>
+      </div>
+    </aside>
+
+    <!-- Primary 390x844 Mobile Frame -->
+    <main class="phone-stage">
+      <div class="phone-frame" id="phone-frame">
+        <!-- Status Bar -->
+        <header class="status-bar" aria-hidden="true">
+          <span class="status-time" id="status-time">9:41</span>
+          <span class="status-icons">▮▮▮ &nbsp;▰</span>
+        </header>
+
+        <!-- Dynamic Screen Content -->
+        <div class="screen-viewport" id="screen-viewport"></div>
+
+        <!-- Bottom Navigation (shown on authenticated main screens) -->
+        <nav class="bottom-nav" id="bottom-nav" aria-label="Primary Navigation"></nav>
+
+        <!-- Toast / Feedback Banner -->
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+        <!-- Modal Overlay inside phone frame -->
+        <div class="modal-backdrop" id="modal-backdrop" hidden>
+          <div class="modal-sheet" id="modal-sheet" role="dialog" aria-modal="true"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/qr.js"></script>
+  <script defer src="js/screens-auth.js"></script>
+  <script defer src="js/screens-student.js"></script>
+  <script defer src="js/screens-professor.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
